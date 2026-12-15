@@ -1,0 +1,15 @@
+name: Example request / Cerere de exemplu
+description: Ask for an example in another language, tool or use case.
+labels: [example-request]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Language or tool / Limbaj sau instrument
+      placeholder: Go, Ruby, Airtable, Power Automate...
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What do you want to build? / Ce vrei să construiești?

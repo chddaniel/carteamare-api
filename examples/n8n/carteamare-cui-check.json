@@ -1,0 +1,76 @@
+{
+  "name": "CarteaMare: verificare CUI (company check by CUI)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6a1f1d6e-1b8f-4a39-9d5e-0c1f2b3a4d01",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "cui", "value": "RO14399840", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6a1f1d6e-1b8f-4a39-9d5e-0c1f2b3a4d02",
+      "name": "CUI",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "url": "=https://carteamare.ro/api/v1/companies/{{ encodeURIComponent($json.cui) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-API-Key", "value": "={{ $env.CARTEAMARE_API_KEY || '' }}" },
+            { "name": "Accept", "value": "application/json" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6a1f1d6e-1b8f-4a39-9d5e-0c1f2b3a4d03",
+      "name": "CarteaMare API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "b1", "name": "cui", "value": "={{ $json.data.cui }}", "type": "number" },
+            { "id": "b2", "name": "denumire", "value": "={{ $json.data.name }}", "type": "string" },
+            { "id": "b3", "name": "stare", "value": "={{ $json.data.status.label }}", "type": "string" },
+            { "id": "b4", "name": "platitor_tva", "value": "={{ $json.data.tax.vat.active }}", "type": "boolean" },
+            { "id": "b5", "name": "e_factura", "value": "={{ $json.data.tax.e_invoice.active }}", "type": "boolean" },
+            { "id": "b6", "name": "inactiv_anaf", "value": "={{ $json.data.tax.anaf_inactive.active }}", "type": "boolean" },
+            { "id": "b7", "name": "adresa", "value": "={{ [$json.data.address.street, $json.data.address.locality, $json.data.address.county].filter(Boolean).join(', ') }}", "type": "string" },
+            { "id": "b8", "name": "scor_risc", "value": "={{ $json.data.risk ? $json.data.risk.score : null }}", "type": "number" },
+            { "id": "b9", "name": "link", "value": "={{ $json.data.links.web }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6a1f1d6e-1b8f-4a39-9d5e-0c1f2b3a4d04",
+      "name": "Campuri utile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [660, 0]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "CUI", "type": "main", "index": 0 }]] },
+    "CUI": { "main": [[{ "node": "CarteaMare API", "type": "main", "index": 0 }]] },
+    "CarteaMare API": { "main": [[{ "node": "Campuri utile", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

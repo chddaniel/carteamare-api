@@ -1,0 +1,23 @@
+name: Data or API problem / Problemă cu datele sau API-ul
+description: Wrong data for a company, an API error, or a question about limits.
+labels: [api]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For higher limits or private questions, write to contact@carteamare.ro.
+        Pentru limite mai mari sau întrebări private, scrie la contact@carteamare.ro.
+  - type: input
+    id: request
+    attributes:
+      label: Request / Cerere
+      placeholder: GET /api/v1/companies/14399840
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Expected vs. actual / Ce așteptai și ce ai primit
+      description: Do not paste your API key.
+    validations:
+      required: true

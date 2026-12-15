@@ -1,0 +1,8 @@
+.env
+*.key
+out.csv
+node_modules/
+__pycache__/
+bin/
+obj/
+.DS_Store

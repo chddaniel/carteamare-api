@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: API documentation / Documentație
+    url: https://carteamare.ro/api/docs
+    about: All endpoints, fields and limits.
+  - name: Free API key / Cheie gratuită
+    url: https://carteamare.ro/api/cheie
+    about: 10,000 calls a month, by email.

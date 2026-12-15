@@ -1,0 +1,23 @@
+name: Example broken / Exemplu care nu merge
+description: An example in this repo fails or gives a wrong result.
+labels: [bug]
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Example / Exemplu
+      placeholder: examples/python/company.py
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / Ce s-a întâmplat
+      description: Command, output and error. Do not paste your API key.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Runtime and OS / Versiune și sistem
+      placeholder: Node 22, macOS 15
