@@ -1,0 +1,27 @@
+{
+  "name": "carteamare",
+  "displayName": "CarteaMare: Romanian company data",
+  "version": "1.0.0",
+  "description": "Free Romanian company data for AI assistants: look up any firm by name or CUI, check VAT, VAT on cash, e-Factura and inactive status at ANAF, read tax debts, a risk score, financials 2008 to 2025 and new registrations.",
+  "author": {
+    "name": "CHGROUP - FZCO",
+    "email": "contact@carteamare.ro",
+    "url": "https://carteamare.ro"
+  },
+  "homepage": "https://carteamare.ro/en/api",
+  "repository": "https://github.com/chddaniel/carteamare-api",
+  "license": "MIT",
+  "keywords": [
+    "romania",
+    "company-data",
+    "cui",
+    "onrc",
+    "anaf",
+    "vat",
+    "e-factura",
+    "kyb",
+    "financial-statements",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

@@ -4,9 +4,9 @@ Serverul MCP CarteaMare le dă asistenților AI acces direct la datele firmelor 
 
 The CarteaMare MCP server gives AI assistants direct access to Romanian company data. Same limits as the REST API.
 
-**Server URL:** `https://carteamare.ro/mcp` (Streamable HTTP, no OAuth)
+**Server URL:** `https://carteamare.ro/mcp` (Streamable HTTP). For connector screens that want OAuth: `https://carteamare.ro/mcp/oauth` (sign in with your emailed free key).
 
-**Tools:** `search_companies`, `get_company`, `get_financials`, `check_vat_invoice`, `new_companies`, `validate_cui`
+**Tools (10):** `search_companies`, `get_company`, `get_financials`, `check_vat_invoice`, `new_companies`, `validate_cui`, plus four watchlist tools that need a free key: `watchlist_add`, `watchlist_changes`, `watchlist_list`, `watchlist_remove`
 
 **Key (optional, free):** [carteamare.ro/api/cheie](https://carteamare.ro/api/cheie). Send it as `X-API-Key: <key>`, `Authorization: Bearer <key>`, or add `?key=<key>` to the URL for apps that only take a URL. Hosted assistants (Claude.ai, ChatGPT) call from shared IP addresses, so use a key there.
 
@@ -20,7 +20,7 @@ claude mcp add --transport http carteamare https://carteamare.ro/mcp --header "X
 
 ## Claude Desktop and Claude.ai
 
-**Settings > Connectors > Add custom connector**, name `CarteaMare`, URL:
+**Settings > Connectors > Add custom connector**, name `CarteaMare`, URL `https://carteamare.ro/mcp/oauth` (sign in with your free key), or with the key in the URL:
 
 ```
 https://carteamare.ro/mcp?key=YOUR_KEY
@@ -62,6 +62,8 @@ Or in `claude_desktop_config.json` (Settings > Developer > Edit Config), through
   }
 }
 ```
+
+One click, no key: [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=carteamare&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vY2FydGVhbWFyZS5yby9tY3AifQ%3D%3D) This repo is also a plugin for Cursor and Grok Build: it ships `.mcp.json`, `.cursor-plugin/plugin.json` and a `romanian-company-check` skill.
 
 ## VS Code (Copilot agent mode)
 

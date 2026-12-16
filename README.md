@@ -173,6 +173,19 @@ print(data["name"], data["tax"]["vat"]["active"], data["status"]["label"])
 
 curl, Node.js, TypeScript, Python, PHP, C#, bulk CUI check from CSV, Google Sheets `=CUI_INFO(cui)`, Excel Power Query, n8n, Make, Zapier, and MCP setup for Claude Desktop, Claude Code, ChatGPT, Cursor and VS Code. See the [table above](#exemple). Every example runs weekly against the live API in CI.
 
+### For AI agents and plugin directories
+
+This repo is also a ready plugin for agent tools. The MCP server has 10 tools (6 data tools plus 4 watchlist tools that need a free key).
+
+- Claude Code: `claude mcp add --transport http carteamare https://carteamare.ro/mcp` (plugin: `.claude-plugin/plugin.json`, `.mcp.json`)
+- Gemini CLI: `gemini extensions install https://github.com/chddaniel/carteamare-api` (`gemini-extension.json`, `GEMINI.md`)
+- Cursor and Grok Build: `.cursor-plugin/plugin.json`, `.mcp.json`, [Add to Cursor](https://cursor.com/en/install-mcp?name=carteamare&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vY2FydGVhbWFyZS5yby9tY3AifQ%3D%3D)
+- Kiro: Powers panel, Add Custom Power, Import power from GitHub, paste this repo URL (`plugin.json`, `mcp.json`, `dev.kiro/`)
+- Agent Skills (Claude, OpenClaw, Kiro, Grok): [`skills/carteamare`](skills/carteamare/SKILL.md), [`skills/romanian-company-check`](skills/romanian-company-check/SKILL.md)
+- Cline and other agents: [`llms-install.md`](llms-install.md)
+
+Network endpoints used: `https://carteamare.ro/mcp` and `https://carteamare.ro/api/v1` only. No hooks, no scripts, no telemetry.
+
 ### Contributing
 
 New language or tool? See [CONTRIBUTING.md](CONTRIBUTING.md). Questions about the data or higher limits: contact@carteamare.ro.

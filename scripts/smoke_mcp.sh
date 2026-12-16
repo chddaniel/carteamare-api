@@ -10,7 +10,7 @@ init=$(curl -sS -X POST "$URL" "${H[@]}" \
 echo "$init" | grep -q '"serverInfo"' || { echo "MCP initialize failed: $init"; exit 1; }
 
 tools=$(curl -sS -X POST "$URL" "${H[@]}" -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}')
-for t in search_companies get_company get_financials check_vat_invoice new_companies validate_cui; do
+for t in search_companies get_company get_financials check_vat_invoice new_companies validate_cui watchlist_add watchlist_changes watchlist_list watchlist_remove; do
   echo "$tools" | grep -q "\"$t\"" || { echo "MCP tool missing: $t"; exit 1; }
 done
-echo "MCP ok: 6 tools"
+echo "MCP ok: 10 tools"

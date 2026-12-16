@@ -1,0 +1,11 @@
+{
+  "name": "carteamare",
+  "version": "1.0.0",
+  "description": "Free Romanian company data for AI agents: trade register identity, ANAF VAT and e-Factura status, tax debts, financial statements 2008 to 2025, risk score. Read only, no account needed.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "carteamare": {
+      "httpUrl": "https://carteamare.ro/mcp"
+    }
+  }
+}

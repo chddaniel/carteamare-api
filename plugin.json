@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "carteamare",
+  "version": "1.0.0",
+  "description": "Free Romanian company data for AI agents: trade register identity, ANAF VAT and e-Factura status, tax debts, financial statements 2008 to 2025, risk score. Read only, no account needed.",
+  "author": {
+    "name": "CarteaMare (CHGROUP - FZCO)",
+    "email": "contact@carteamare.ro",
+    "url": "https://carteamare.ro"
+  },
+  "keywords": ["carteamare", "romanian company", "cui", "anaf vat", "e-factura", "onrc"],
+  "homepage": "https://carteamare.ro/en/api",
+  "repository": "https://github.com/chddaniel/carteamare-api",
+  "license": "MIT"
+}
