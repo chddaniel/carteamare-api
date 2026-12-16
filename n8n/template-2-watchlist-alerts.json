@@ -1,0 +1,190 @@
+{
+  "name": "Daily alert when a watched Romanian company changes VAT, e-Factura, inactive status or debts (CarteaMare)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Watch Romanian companies for changes\nEvery morning this reads the changes at the companies on your CarteaMare watchlist (VAT, e-Factura, ANAF inactive, radiation, name, address, CAEN, ANAF debts) and outputs one item per change.\n\nTypical use: warn accounting when a supplier loses its VAT registration or becomes inactive.",
+        "height": 200,
+        "width": 440,
+        "color": 7
+      },
+      "id": "4099e8f8-b084-54ab-9073-5f31549690ce",
+      "name": "Sticky: what",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Setup\n1. Free key: https://carteamare.ro/en/api/key\n2. Header Auth credential: Name `X-API-Key`, Value = key. Select it in the two HTTP nodes.\n3. Run **Add companies once** one time with your CUIs (edit the list; up to 1,000 firms on the free plan), then keep it disabled.\n4. Add Slack, Telegram or Email after **One item per change**.\n\nThe workflow remembers the last event id between runs.",
+        "height": 240,
+        "width": 460,
+        "color": 7
+      },
+      "id": "74a965dd-b81b-5978-99d7-b4dd94571a09",
+      "name": "Sticky: setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "260c89e6-1d9a-5e41-9b4d-1822fd24fb99",
+      "name": "Add companies once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        260
+      ],
+      "disabled": false
+    },
+    {
+      "parameters": {
+        "url": "https://carteamare.ro/api/v1/watchlist",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {},
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"cuis\": [\"14399840\", \"1590082\", \"5022670\"]\n}"
+      },
+      "id": "f68b24eb-3ede-51ce-8847-36ada2cc5546",
+      "name": "Add to watchlist",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        260
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE",
+          "name": "CarteaMare API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "8b5abcfc-e82a-5b0a-ac9d-2841adf3f1ca",
+      "name": "Every morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://carteamare.ro/api/v1/watchlist/events?after={{ $getWorkflowStaticData('global').lastId || 0 }}&limit=500",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "69932f8d-4fb1-5adf-8c6e-4a35229bb9e4",
+      "name": "Get changes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE",
+          "name": "CarteaMare API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep the id of the last event we saw, so each run only returns new changes.\nconst sd = $getWorkflowStaticData('global');\nconst events = $input.first().json.data || [];\nif (!events.length) return [];\nsd.lastId = Math.max(...events.map(e => e.id));\nreturn events.map(e => ({ json: {\n  id: e.id, cui: e.cui, company: e.name, type: e.type, old: e.old, new: e.new,\n  detected_at: e.detected_at, message: `${e.name} (CUI ${e.cui}): ${e.text}`, link: e.links && e.links.web\n}}));"
+      },
+      "id": "d8c48c95-b76e-5676-bc7f-5447d7511998",
+      "name": "One item per change",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Add companies once": {
+      "main": [
+        [
+          {
+            "node": "Add to watchlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every morning": {
+      "main": [
+        [
+          {
+            "node": "Get changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get changes": {
+      "main": [
+        [
+          {
+            "node": "One item per change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

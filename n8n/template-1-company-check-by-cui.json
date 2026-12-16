@@ -1,0 +1,218 @@
+{
+  "name": "Check a Romanian company by CUI: VAT, e-Factura, inactive status and risk (CarteaMare)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Romanian company check by CUI\nType a CUI (tax code) in the form and get the company name, status, VAT, e-Factura, ANAF inactive flag, debts and risk score, from official sources (ONRC, ANAF, Ministry of Finance).\n\nUse it to validate a new customer or supplier before an invoice.",
+        "height": 190,
+        "width": 420,
+        "color": 7
+      },
+      "id": "4099e8f8-b084-54ab-9073-5f31549690ce",
+      "name": "Sticky: what",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Setup (2 minutes)\n1. Get a free key (email only, no card): https://carteamare.ro/en/api/key\n2. Create a **Header Auth** credential: Name `X-API-Key`, Value = your key. Select it in the **CarteaMare API** node.\n3. Open the form URL from the **CUI form** node, enter e.g. `14399840`.\n\nFree plan: 10,000 calls a month. Docs: https://carteamare.ro/en/api/docs",
+        "height": 230,
+        "width": 430,
+        "color": 7
+      },
+      "id": "74a965dd-b81b-5978-99d7-b4dd94571a09",
+      "name": "Sticky: setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        360,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Good to know\n- The CUI can have the RO prefix.\n- An invalid or unknown CUI returns an error (400 or 404), so the node is set to continue and the verdict says not found.\n- Banks have an empty `revenue`.\n- Replace the form with any trigger (webhook, CRM, Google Sheets) and add Slack, email or a CRM update after the last node.",
+        "height": 190,
+        "width": 430,
+        "color": 7
+      },
+      "id": "64f90d41-e664-568e-a5a8-293d8cba617f",
+      "name": "Sticky: limits",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        820,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Company check by CUI",
+        "formDescription": "Enter a Romanian CUI (tax code), with or without RO.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "CUI",
+              "placeholder": "14399840",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fe11458f-8a0d-5003-8753-23407bf23e15",
+      "name": "CUI form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "f5fe2dbe-6560-542e-a860-eb16a8d0c1a8"
+    },
+    {
+      "parameters": {
+        "url": "=https://carteamare.ro/api/v1/companies/{{ encodeURIComponent(String($json.CUI).trim()) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {},
+        "onError": "continueRegularOutput"
+      },
+      "id": "83790d93-e99d-58d1-b012-80a51be722d9",
+      "name": "CarteaMare API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE",
+          "name": "CarteaMare API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "found",
+              "value": "={{ !!$json.data }}",
+              "type": "boolean"
+            },
+            {
+              "id": "a2",
+              "name": "cui",
+              "value": "={{ $json.data ? $json.data.cui : $('CUI form').item.json.CUI }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "name",
+              "value": "={{ $json.data ? $json.data.name : 'Not found' }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "status",
+              "value": "={{ $json.data ? $json.data.status.label : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "vat_payer",
+              "value": "={{ $json.data ? $json.data.tax.vat.active : null }}",
+              "type": "boolean"
+            },
+            {
+              "id": "a6",
+              "name": "e_factura",
+              "value": "={{ $json.data ? $json.data.tax.e_invoice.active : null }}",
+              "type": "boolean"
+            },
+            {
+              "id": "a7",
+              "name": "anaf_inactive",
+              "value": "={{ $json.data ? $json.data.tax.anaf_inactive.active : null }}",
+              "type": "boolean"
+            },
+            {
+              "id": "a8",
+              "name": "risk_score",
+              "value": "={{ $json.data && $json.data.risk ? $json.data.risk.score : null }}",
+              "type": "number"
+            },
+            {
+              "id": "a9",
+              "name": "verdict",
+              "value": "={{ !$json.data ? 'CUI not found' : ($json.data.tax.anaf_inactive.active === true || $json.data.status.code !== 'activa') ? 'Do not onboard: inactive or not active' : 'OK to continue' }}",
+              "type": "string"
+            },
+            {
+              "id": "a10",
+              "name": "link",
+              "value": "={{ $json.data ? $json.data.links.web : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4b26b640-c5fb-5e72-b07f-aec8e90e4163",
+      "name": "Useful fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "CUI form": {
+      "main": [
+        [
+          {
+            "node": "CarteaMare API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CarteaMare API": {
+      "main": [
+        [
+          {
+            "node": "Useful fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

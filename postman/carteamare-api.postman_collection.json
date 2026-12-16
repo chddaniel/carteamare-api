@@ -1,0 +1,781 @@
+{
+	"info": {
+		"name": "CarteaMare API: Romanian company data (free)",
+		"description": {
+			"content": "# CarteaMare API (English)\n\nFree Romanian company data: identity (ONRC), VAT, e-Factura, ANAF debts, risk score, financial statements 2008-2025, search and newly registered companies, for the companies on the Romanian trade register, including public contracts and EU funds won. Every data block carries its official source and date. Amounts are whole RON.\n\n**Free limits**\n- Without a key: 50 calls per day and 10 per minute per IP address, for testing. CUI validation is free and unlimited within IP caps.\n- With a free key: 10,000 calls a month and 60 per minute. Get it at https://carteamare.ro/en/api/key, then paste it in the `apiKey` collection variable. The key is sent in the `X-API-Key` header.\n- Per IP address: max 120 calls per minute and 5,000 per day, whatever the keys.\n- Over the limit you get HTTP 429 with a `Retry-After` header.\n- CORS is open for all origins, so the API can be called from a browser.\n\n**Quick start:** open \"Companies / Firme\", send \"Company by CUI: Dedeman SRL\". No key needed for a first try.\n\nDocs: https://carteamare.ro/en/api/docs | OpenAPI 3.1: https://carteamare.ro/api/v1/openapi.json | Landing: https://carteamare.ro/en/api\n\nNeed more than 10,000 calls a month? Write to contact@carteamare.ro\n\n---\n\n# API CarteaMare (Romana)\n\nDate gratuite despre firmele din Romania: identitate (ONRC), TVA, e-Factura, datorii ANAF, scor de risc, bilanturi 2008-2025, cautare si firme noi, pentru firmele din Registrul Comertului, inclusiv contracte publice si fonduri UE castigate. Fiecare bloc de date are sursa oficiala si data. Sumele sunt in lei, intregi.\n\n**Limite gratuite**\n- Fara cheie: 50 de cereri pe zi si 10 pe minut de la aceeasi adresa IP, pentru test. Validarea CUI este gratuita.\n- Cu cheie gratuita: 10,000 de cereri pe luna si 60 pe minut. O ceri la https://carteamare.ro/api/cheie si o pui in variabila `apiKey` a colectiei. Cheia merge in headerul `X-API-Key`.\n- Pe adresa IP: maximum 120 de cereri pe minut si 5,000 pe zi, indiferent de chei.\n- Peste limita primesti 429 cu headerul `Retry-After`.\n\n**Start rapid:** deschide \"Companies / Firme\" si trimite \"Company by CUI: Dedeman SRL\". Nu ai nevoie de cheie pentru prima incercare.\n\nAi nevoie de mai mult de 10,000 de cereri pe luna? Scrie la contact@carteamare.ro\n",
+			"type": "text/markdown"
+		},
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "apikey",
+		"apikey": [
+			{
+				"key": "key",
+				"value": "X-API-Key",
+				"type": "string"
+			},
+			{
+				"key": "value",
+				"value": "{{apiKey}}",
+				"type": "string"
+			},
+			{
+				"key": "in",
+				"value": "header",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://carteamare.ro/api/v1",
+			"type": "string",
+			"description": "API base URL"
+		},
+		{
+			"key": "apiKey",
+			"value": "",
+			"type": "string",
+			"description": "Free key from https://carteamare.ro/en/api/key (leave empty for the 50 calls per day keyless test allowance)"
+		},
+		{
+			"key": "cuiDedeman",
+			"value": "2816464",
+			"type": "string",
+			"description": "CUI of Dedeman SRL"
+		}
+	],
+	"item": [
+		{
+			"name": "Companies / Firme",
+			"description": "Company profile and annual financial statements by CUI. / Profilul firmei si bilanturile dupa CUI.",
+			"item": [
+				{
+					"name": "Company by CUI: Dedeman SRL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/companies/{{cuiDedeman}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"companies",
+								"{{cuiDedeman}}"
+							],
+							"variable": [
+								{
+									"key": "cui",
+									"value": "{{cuiDedeman}}",
+									"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+								}
+							]
+						},
+						"description": "Identity (ONRC), status, CAEN, address, VAT, e-Factura, ANAF debts, risk score. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+					},
+					"response": [
+						{
+							"name": "200 OK: Dedeman SRL",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/companies/{{cuiDedeman}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"companies",
+										"{{cuiDedeman}}"
+									],
+									"variable": [
+										{
+											"key": "cui",
+											"value": "{{cuiDedeman}}",
+											"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+										}
+									]
+								},
+								"description": "Identity (ONRC), status, CAEN, address, VAT, e-Factura, ANAF debts, risk score. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"data\": {\n    \"cui\": 2816464,\n    \"name\": \"DEDEMAN SRL\",\n    \"registry_number\": \"J1992002621040\",\n    \"euid\": \"ROONRC.J1992002621040\",\n    \"legal_form\": \"SRL\",\n    \"registration_date\": \"1992-11-05\",\n    \"status\": {\n      \"code\": \"activa\",\n      \"label\": \"Activă\",\n      \"onrc_label\": \"funcțiune\",\n      \"radiated_date\": null\n    },\n    \"caen\": {\n      \"code\": \"4752\",\n      \"name\": \"Comerț cu amănuntul al articolelor de fierărie, al materialelor de construcții, al articolelor din sticlă și a celor pentru vopsit\",\n      \"revision\": 3\n    },\n    \"address\": {\n      \"county\": \"Bacău\",\n      \"county_slug\": \"bacau\",\n      \"locality\": \"Bacău\",\n      \"sector\": null,\n      \"street\": \"Str. ALEXEI TOLSTOI nr. 8\",\n      \"postal_code\": \"600093\",\n      \"withheld\": false,\n      \"withheld_reason\": null\n    },\n    \"phone\": \"0234513330\",\n    \"website\": null,\n    \"identity_source\": {\n      \"name\": \"ONRC, date deschise (data.gov.ro)\",\n      \"url\": \"https://data.gov.ro/organization/onrc\",\n      \"date\": \"2026-11-04\"\n    },\n    \"tax\": {\n      \"vat\": {\n        \"active\": true,\n        \"since\": \"1993-07-01\"\n      },\n      \"vat_on_cash\": {\n        \"active\": false,\n        \"since\": null\n      },\n      \"split_vat\": {\n        \"active\": false,\n        \"since\": null\n      },\n      \"e_invoice\": {\n        \"active\": true,\n        \"since\": \"2022-07-01\"\n      },\n      \"anaf_inactive\": {\n        \"active\": false,\n        \"since\": null\n      },\n      \"source\": {\n        \"name\": \"ANAF, serviciul public pentru plătitorii de TVA\",\n        \"url\": \"https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt\",\n        \"date\": \"2026-12-15\",\n        \"note\": \"Răspuns ANAF salvat în baza noastră, de la data indicată.\"\n      },\n      \"freshness\": \"cache\"\n    },\n    \"debts\": {\n      \"on_list\": false,\n      \"total\": 0,\n      \"contested\": null,\n      \"list_date\": \"2026-09-30\",\n      \"currency\": \"RON\",\n      \"source\": {\n        \"name\": \"ANAF, lista contribuabililor cu obligații fiscale restante\",\n        \"url\": \"https://www.anaf.ro/restante/\",\n        \"date\": \"2026-09-30\"\n      }\n    },\n    \"risk\": {\n      \"score\": 0,\n      \"scale\": \"0-100, mai mare înseamnă risc mai mare\",\n      \"level\": \"scazut\",\n      \"level_label\": \"Scăzut\",\n      \"reasons\": [],\n      \"source\": {\n        \"name\": \"CarteaMare, scor calculat din datele publice de mai sus\",\n        \"url\": \"https://carteamare.ro/metodologie\",\n        \"date\": \"2026-12-06\"\n      }\n    },\n    \"latest_financials\": {\n      \"year\": 2025,\n      \"revenue\": 13157835535,\n      \"income\": 13309270750,\n      \"expenses\": 11397474139,\n      \"profit_gross\": 1911796611,\n      \"profit_net\": 1635337205,\n      \"employees\": 12702,\n      \"assets_fixed\": 4675812406,\n      \"assets_current\": 2477736985,\n      \"inventory\": 2394304008,\n      \"receivables\": 75439473,\n      \"cash\": 7622355,\n      \"equity\": 5110382928,\n      \"liabilities\": 2014755147,\n      \"capital\": 2570500000,\n      \"employees_as_filed\": null,\n      \"caen\": \"4752\",\n      \"template\": \"BL\",\n      \"source\": {\n        \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n        \"url\": \"https://webservicesp.anaf.ro/bilant?an=2025&cui=2816464\",\n        \"date\": \"2026-12-08\"\n      },\n      \"currency\": \"RON\",\n      \"rank\": {\n        \"national\": 10,\n        \"county\": 1,\n        \"caen\": 1,\n        \"caen_firms\": 2778,\n        \"by\": \"revenue\"\n      }\n    },\n    \"public_money\": {\n      \"currency\": \"RON\",\n      \"state_contracts\": {\n        \"contracts_alone\": 153,\n        \"value_alone\": 3484065,\n        \"contracts_in_association\": 0,\n        \"value_in_association\": 0,\n        \"association_note\": \"Contractele câștigate în asociere apar la valoarea întregului contract și nu se adună la valoarea câștigată singur.\",\n        \"authorities\": 38,\n        \"first_date\": \"2007-09-04\",\n        \"last_date\": \"2019-08-08\",\n        \"direct_purchases\": 93905,\n        \"value_direct_purchases\": 147938989,\n        \"by_year\": [\n          {\n            \"year\": 2007,\n            \"contracts_alone\": 21,\n            \"value_alone\": 543758,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2008,\n            \"contracts_alone\": 49,\n            \"value_alone\": 1256984,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2009,\n            \"contracts_alone\": 23,\n            \"value_alone\": 240346,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2010,\n            \"contracts_alone\": 29,\n            \"value_alone\": 245693,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2011,\n            \"contracts_alone\": 11,\n            \"value_alone\": 342179,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2012,\n            \"contracts_alone\": 5,\n            \"value_alone\": 37091,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2013,\n            \"contracts_alone\": 3,\n            \"value_alone\": 52250,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2014,\n            \"contracts_alone\": 1,\n            \"value_alone\": 55692,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2015,\n            \"contracts_alone\": 2,\n            \"value_alone\": 326330,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2016,\n            \"contracts_alone\": 3,\n            \"value_alone\": 48292,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2017,\n            \"contracts_alone\": 3,\n            \"value_alone\": 53115,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2018,\n            \"contracts_alone\": 2,\n            \"value_alone\": 91946,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2019,\n            \"contracts_alone\": 1,\n            \"value_alone\": 190390,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          }\n        ],\n        \"sources\": [\n          {\n            \"name\": \"SICAP (ANAP, data.gov.ro)\",\n            \"url\": \"https://data.gov.ro/organization/anap\"\n          }\n        ]\n      },\n      \"eu_funds\": null,\n      \"state_aid\": null\n    },\n    \"coverage\": \"full\",\n    \"links\": {\n      \"web\": \"https://carteamare.ro/firma/2816464-dedeman-srl\",\n      \"financials\": \"https://carteamare.ro/api/v1/companies/2816464/financials\"\n    }\n  },\n  \"meta\": {\n    \"api_version\": \"1.0.0\",\n    \"generated_at\": \"2026-12-16T07:51:26.350Z\",\n    \"attribution\": \"Date publice prelucrate de CarteaMare (carteamare.ro) din ONRC, Ministerul Finanțelor și ANAF.\",\n    \"docs\": \"https://carteamare.ro/api/docs\"\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Company by CUI: OMV Petrom SA",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/companies/1590082",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"companies",
+								"1590082"
+							],
+							"variable": [
+								{
+									"key": "cui",
+									"value": "1590082",
+									"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+								}
+							]
+						},
+						"description": "Same as above for OMV Petrom SA. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+					},
+					"response": [
+						{
+							"name": "200 OK: OMV Petrom SA",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/companies/1590082",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"companies",
+										"1590082"
+									],
+									"variable": [
+										{
+											"key": "cui",
+											"value": "1590082",
+											"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+										}
+									]
+								},
+								"description": "Same as above for OMV Petrom SA. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"data\": {\n    \"cui\": 1590082,\n    \"name\": \"OMV PETROM SA\",\n    \"registry_number\": \"J1997008302407\",\n    \"euid\": \"ROONRC.J1997008302407\",\n    \"legal_form\": \"SA\",\n    \"registration_date\": \"1997-10-23\",\n    \"status\": {\n      \"code\": \"activa\",\n      \"label\": \"Activă\",\n      \"onrc_label\": \"funcțiune\",\n      \"radiated_date\": null\n    },\n    \"caen\": {\n      \"code\": \"0610\",\n      \"name\": \"Extracția petrolului brut\",\n      \"revision\": 3\n    },\n    \"address\": {\n      \"county\": \"București\",\n      \"county_slug\": \"bucuresti\",\n      \"locality\": \"București\",\n      \"sector\": 1,\n      \"street\": \"Str. CORALILOR nr. 22, (PETROM CITY)\",\n      \"postal_code\": null,\n      \"withheld\": false,\n      \"withheld_reason\": null\n    },\n    \"phone\": null,\n    \"website\": null,\n    \"identity_source\": {\n      \"name\": \"ONRC, date deschise (data.gov.ro)\",\n      \"url\": \"https://data.gov.ro/organization/onrc\",\n      \"date\": \"2026-11-04\"\n    },\n    \"tax\": {\n      \"vat\": {\n        \"active\": true,\n        \"since\": \"1993-07-01\"\n      },\n      \"vat_on_cash\": {\n        \"active\": false,\n        \"since\": null\n      },\n      \"split_vat\": {\n        \"active\": false,\n        \"since\": null\n      },\n      \"e_invoice\": {\n        \"active\": false,\n        \"since\": null\n      },\n      \"anaf_inactive\": {\n        \"active\": false,\n        \"since\": null\n      },\n      \"source\": {\n        \"name\": \"ANAF, serviciul public pentru plătitorii de TVA\",\n        \"url\": \"https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt\",\n        \"date\": \"2026-12-15\",\n        \"note\": \"Răspuns ANAF salvat în baza noastră, de la data indicată.\"\n      },\n      \"freshness\": \"cache\"\n    },\n    \"debts\": {\n      \"on_list\": false,\n      \"total\": 0,\n      \"contested\": null,\n      \"list_date\": \"2026-09-30\",\n      \"currency\": \"RON\",\n      \"source\": {\n        \"name\": \"ANAF, lista contribuabililor cu obligații fiscale restante\",\n        \"url\": \"https://www.anaf.ro/restante/\",\n        \"date\": \"2026-09-30\"\n      }\n    },\n    \"risk\": {\n      \"score\": 0,\n      \"scale\": \"0-100, mai mare înseamnă risc mai mare\",\n      \"level\": \"scazut\",\n      \"level_label\": \"Scăzut\",\n      \"reasons\": [],\n      \"source\": {\n        \"name\": \"CarteaMare, scor calculat din datele publice de mai sus\",\n        \"url\": \"https://carteamare.ro/metodologie\",\n        \"date\": \"2026-12-06\"\n      }\n    },\n    \"latest_financials\": {\n      \"year\": 2025,\n      \"revenue\": 30828147506,\n      \"income\": 35975251054,\n      \"expenses\": 32563925235,\n      \"profit_gross\": 3411325819,\n      \"profit_net\": 3067559914,\n      \"employees\": 6701,\n      \"assets_fixed\": 39969730380,\n      \"assets_current\": 18059350583,\n      \"inventory\": 2636417298,\n      \"receivables\": 8696789136,\n      \"cash\": 6726144149,\n      \"equity\": 36669074978,\n      \"liabilities\": 10502278253,\n      \"capital\": 6231166706,\n      \"employees_as_filed\": null,\n      \"caen\": \"0610\",\n      \"template\": \"IR\",\n      \"source\": {\n        \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n        \"url\": \"https://webservicesp.anaf.ro/bilant?an=2025&cui=1590082\",\n        \"date\": \"2026-12-08\"\n      },\n      \"currency\": \"RON\",\n      \"rank\": {\n        \"national\": 1,\n        \"county\": 1,\n        \"caen\": 1,\n        \"caen_firms\": 6,\n        \"by\": \"revenue\"\n      }\n    },\n    \"public_money\": {\n      \"currency\": \"RON\",\n      \"state_contracts\": {\n        \"contracts_alone\": 1266,\n        \"value_alone\": 1567315119,\n        \"contracts_in_association\": 1,\n        \"value_in_association\": 21700,\n        \"association_note\": \"Contractele câștigate în asociere apar la valoarea întregului contract și nu se adună la valoarea câștigată singur.\",\n        \"authorities\": 448,\n        \"first_date\": \"2007-01-15\",\n        \"last_date\": \"2026-09-03\",\n        \"direct_purchases\": 193,\n        \"value_direct_purchases\": 7947092,\n        \"by_year\": [\n          {\n            \"year\": 2007,\n            \"contracts_alone\": 153,\n            \"value_alone\": 522362258,\n            \"contracts_in_association\": 1,\n            \"value_in_association\": 21700\n          },\n          {\n            \"year\": 2008,\n            \"contracts_alone\": 273,\n            \"value_alone\": 390402662,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2009,\n            \"contracts_alone\": 238,\n            \"value_alone\": 174468452,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2010,\n            \"contracts_alone\": 248,\n            \"value_alone\": 148454925,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2011,\n            \"contracts_alone\": 34,\n            \"value_alone\": 62968026,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2012,\n            \"contracts_alone\": 39,\n            \"value_alone\": 14942010,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2013,\n            \"contracts_alone\": 24,\n            \"value_alone\": 12018560,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2014,\n            \"contracts_alone\": 25,\n            \"value_alone\": 18605772,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2015,\n            \"contracts_alone\": 19,\n            \"value_alone\": 13257519,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2016,\n            \"contracts_alone\": 37,\n            \"value_alone\": 45363681,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2017,\n            \"contracts_alone\": 23,\n            \"value_alone\": 31361321,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2018,\n            \"contracts_alone\": 7,\n            \"value_alone\": 12766863,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2019,\n            \"contracts_alone\": 5,\n            \"value_alone\": 634986,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2020,\n            \"contracts_alone\": 10,\n            \"value_alone\": 4043610,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2021,\n            \"contracts_alone\": 16,\n            \"value_alone\": 8815388,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2022,\n            \"contracts_alone\": 23,\n            \"value_alone\": 34201024,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2023,\n            \"contracts_alone\": 21,\n            \"value_alone\": 22738959,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2024,\n            \"contracts_alone\": 26,\n            \"value_alone\": 3286405,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2025,\n            \"contracts_alone\": 31,\n            \"value_alone\": 25137572,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          },\n          {\n            \"year\": 2026,\n            \"contracts_alone\": 14,\n            \"value_alone\": 21485127,\n            \"contracts_in_association\": 0,\n            \"value_in_association\": 0\n          }\n        ],\n        \"sources\": [\n          {\n            \"name\": \"SICAP (ANAP, data.gov.ro)\",\n            \"url\": \"https://data.gov.ro/organization/anap\"\n          }\n        ]\n      },\n      \"eu_funds\": null,\n      \"state_aid\": null\n    },\n    \"coverage\": \"full\",\n    \"links\": {\n      \"web\": \"https://carteamare.ro/firma/1590082-omv-petrom-sa\",\n      \"financials\": \"https://carteamare.ro/api/v1/companies/1590082/financials\"\n    }\n  },\n  \"meta\": {\n    \"api_version\": \"1.0.0\",\n    \"generated_at\": \"2026-12-16T07:51:38.378Z\",\n    \"attribution\": \"Date publice prelucrate de CarteaMare (carteamare.ro) din ONRC, Ministerul Finanțelor și ANAF.\",\n    \"docs\": \"https://carteamare.ro/api/docs\"\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Financial statements: OMV Petrom SA",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/companies/1590082/financials",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"companies",
+								"1590082",
+								"financials"
+							],
+							"variable": [
+								{
+									"key": "cui",
+									"value": "1590082",
+									"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+								}
+							]
+						},
+						"description": "All years filed with the Ministry of Finance (2008-2025), oldest first. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+					},
+					"response": [
+						{
+							"name": "200 OK: OMV Petrom SA",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/companies/1590082/financials",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"companies",
+										"1590082",
+										"financials"
+									],
+									"variable": [
+										{
+											"key": "cui",
+											"value": "1590082",
+											"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+										}
+									]
+								},
+								"description": "All years filed with the Ministry of Finance (2008-2025), oldest first. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"data\": {\n    \"cui\": 1590082,\n    \"name\": \"OMV PETROM SA\",\n    \"currency\": \"RON\",\n    \"years_available\": \"2008-2025\",\n    \"years\": [\n      {\n        \"year\": 2008,\n        \"revenue\": 16750726457,\n        \"income\": 19331386617,\n        \"expenses\": 17725823277,\n        \"profit_gross\": 1605563340,\n        \"profit_net\": 1022387463,\n        \"employees\": 29861,\n        \"assets_fixed\": 19806471218,\n        \"assets_current\": 5084109292,\n        \"inventory\": 2394434361,\n        \"receivables\": 1704211989,\n        \"cash\": 261438312,\n        \"equity\": 13568598447,\n        \"liabilities\": 4950122772,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"BL\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2008&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2009,\n        \"revenue\": 12842384017,\n        \"income\": 14325562300,\n        \"expenses\": 12628042555,\n        \"profit_gross\": 1697519745,\n        \"profit_net\": 1368127631,\n        \"employees\": 30398,\n        \"assets_fixed\": 22243002582,\n        \"assets_current\": 4413732144,\n        \"inventory\": 2097889862,\n        \"receivables\": 2035806491,\n        \"cash\": 280035791,\n        \"equity\": 14056147239,\n        \"liabilities\": 6383652890,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"BL\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2009&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2010,\n        \"revenue\": 13953092655,\n        \"income\": 15539741666,\n        \"expenses\": 13324102647,\n        \"profit_gross\": 2215639019,\n        \"profit_net\": 1799154602,\n        \"employees\": 25176,\n        \"assets_fixed\": 26623660873,\n        \"assets_current\": 5404207035,\n        \"inventory\": 1828696965,\n        \"receivables\": 2159418564,\n        \"cash\": 1416091506,\n        \"equity\": 16195075527,\n        \"liabilities\": 8371549948,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"BL\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2010&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2011,\n        \"revenue\": 16565465973,\n        \"income\": 17717609335,\n        \"expenses\": 13238970097,\n        \"profit_gross\": 4478639238,\n        \"profit_net\": 3685607226,\n        \"employees\": 22052,\n        \"assets_fixed\": 28568337614,\n        \"assets_current\": 5135942846,\n        \"inventory\": 1695805503,\n        \"receivables\": 2873110847,\n        \"cash\": 567026496,\n        \"equity\": 18890892162,\n        \"liabilities\": 6933171332,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"BL\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2011&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2012,\n        \"revenue\": 19510054765,\n        \"income\": 20962683542,\n        \"expenses\": 16379213905,\n        \"profit_gross\": 4583469637,\n        \"profit_net\": 3850620876,\n        \"employees\": 20508,\n        \"assets_fixed\": 31715112140,\n        \"assets_current\": 5587991879,\n        \"inventory\": 1763435040,\n        \"receivables\": 3267137787,\n        \"cash\": 83472634,\n        \"equity\": 22911450945,\n        \"liabilities\": 6860638545,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2012&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2013,\n        \"revenue\": 18071913810,\n        \"income\": 19936290943,\n        \"expenses\": 14269202878,\n        \"profit_gross\": 5667088065,\n        \"profit_net\": 4839327415,\n        \"employees\": 19016,\n        \"assets_fixed\": 33512520359,\n        \"assets_current\": 5284284568,\n        \"inventory\": 1491373985,\n        \"receivables\": 2709252879,\n        \"cash\": 1980213,\n        \"equity\": 26164748940,\n        \"liabilities\": 5444189007,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2013&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2014,\n        \"revenue\": 16511641496,\n        \"income\": 18574443541,\n        \"expenses\": 16031482139,\n        \"profit_gross\": 2542961402,\n        \"profit_net\": 1837149580,\n        \"employees\": 17866,\n        \"assets_fixed\": 36455886454,\n        \"assets_current\": 6549908960,\n        \"inventory\": 1778120059,\n        \"receivables\": 3826155308,\n        \"cash\": 37436423,\n        \"equity\": 26315619153,\n        \"liabilities\": 6326159637,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2014&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2015,\n        \"revenue\": 13687616179,\n        \"income\": 16079380685,\n        \"expenses\": 16776216384,\n        \"profit_gross\": -696835699,\n        \"profit_net\": -630646624,\n        \"employees\": 15581,\n        \"assets_fixed\": 35171043977,\n        \"assets_current\": 5490945661,\n        \"inventory\": 1625918706,\n        \"receivables\": 3198780216,\n        \"cash\": 666246739,\n        \"equity\": 25091188752,\n        \"liabilities\": 4580343590,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2015&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2016,\n        \"revenue\": 12523026161,\n        \"income\": 14076569825,\n        \"expenses\": 13024857504,\n        \"profit_gross\": 1051712321,\n        \"profit_net\": 907853264,\n        \"employees\": 14380,\n        \"assets_fixed\": 34096837510,\n        \"assets_current\": 6945098287,\n        \"inventory\": 1606439010,\n        \"receivables\": 3484856263,\n        \"cash\": 1853803014,\n        \"equity\": 26000813309,\n        \"liabilities\": 3990183257,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2016&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2017,\n        \"revenue\": 14764836448,\n        \"income\": 16454420341,\n        \"expenses\": 13731456232,\n        \"profit_gross\": 2722964109,\n        \"profit_net\": 2399947986,\n        \"employees\": 13322,\n        \"assets_fixed\": 31930472794,\n        \"assets_current\": 9027811844,\n        \"inventory\": 1609488423,\n        \"receivables\": 3638136118,\n        \"cash\": 3780187303,\n        \"equity\": 27560118459,\n        \"liabilities\": 4524525178,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2017&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2018,\n        \"revenue\": 17817366024,\n        \"income\": 19564132524,\n        \"expenses\": 14959337188,\n        \"profit_gross\": 4604795336,\n        \"profit_net\": 3879650048,\n        \"employees\": 12498,\n        \"assets_fixed\": 32161459090,\n        \"assets_current\": 10656985888,\n        \"inventory\": 1662898388,\n        \"receivables\": 4092686755,\n        \"cash\": 4901400745,\n        \"equity\": 30313551060,\n        \"liabilities\": 5785769185,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2018&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2019,\n        \"revenue\": 19793585306,\n        \"income\": 22224269257,\n        \"expenses\": 18139627737,\n        \"profit_gross\": 4084641520,\n        \"profit_net\": 3563589092,\n        \"employees\": 11814,\n        \"assets_fixed\": 33107865194,\n        \"assets_current\": 12800213656,\n        \"inventory\": 1907171390,\n        \"receivables\": 4097678147,\n        \"cash\": 6795364119,\n        \"equity\": 32350950623,\n        \"liabilities\": 6044818154,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2019&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2020,\n        \"revenue\": 14795525494,\n        \"income\": 18544842429,\n        \"expenses\": 17040942513,\n        \"profit_gross\": 1503899916,\n        \"profit_net\": 1381578837,\n        \"employees\": 10949,\n        \"assets_fixed\": 32708400192,\n        \"assets_current\": 13671678105,\n        \"inventory\": 2039879087,\n        \"receivables\": 4334010503,\n        \"cash\": 7297788515,\n        \"equity\": 32012940116,\n        \"liabilities\": 6104710219,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2020&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2021,\n        \"revenue\": 23586087255,\n        \"income\": 29738633465,\n        \"expenses\": 26631440342,\n        \"profit_gross\": 3107193123,\n        \"profit_net\": 2688416594,\n        \"employees\": 8271,\n        \"assets_fixed\": 30622801653,\n        \"assets_current\": 18119121826,\n        \"inventory\": 1783864754,\n        \"receivables\": 6297731812,\n        \"cash\": 10037525260,\n        \"equity\": 32869707478,\n        \"liabilities\": 9089515020,\n        \"capital\": 5664410834,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2021&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2022,\n        \"revenue\": 55939915254,\n        \"income\": 66230603370,\n        \"expenses\": 54303171417,\n        \"profit_gross\": 11927431953,\n        \"profit_net\": 10287553182,\n        \"employees\": 7372,\n        \"assets_fixed\": 29404727639,\n        \"assets_current\": 26873153394,\n        \"inventory\": 3226320107,\n        \"receivables\": 9874907526,\n        \"cash\": 13771925761,\n        \"equity\": 39143576653,\n        \"liabilities\": 9187909952,\n        \"capital\": 6231166706,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2022&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2023,\n        \"revenue\": 33828196866,\n        \"income\": 38504569627,\n        \"expenses\": 30893122924,\n        \"profit_gross\": 7611446703,\n        \"profit_net\": 3944059894,\n        \"employees\": 7228,\n        \"assets_fixed\": 33155377909,\n        \"assets_current\": 22485843279,\n        \"inventory\": 2556982665,\n        \"receivables\": 5798371640,\n        \"cash\": 12950154597,\n        \"equity\": 37930402732,\n        \"liabilities\": 8403525127,\n        \"capital\": 6231166706,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2023&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2024,\n        \"revenue\": 29692697896,\n        \"income\": 33435310514,\n        \"expenses\": 28656904834,\n        \"profit_gross\": 4778405680,\n        \"profit_net\": 4143914310,\n        \"employees\": 7207,\n        \"assets_fixed\": 36337358077,\n        \"assets_current\": 18898605129,\n        \"inventory\": 2582741714,\n        \"receivables\": 7168842949,\n        \"cash\": 8919405021,\n        \"equity\": 37621075425,\n        \"liabilities\": 8682417713,\n        \"capital\": 6231166706,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2024&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      },\n      {\n        \"year\": 2025,\n        \"revenue\": 30828147506,\n        \"income\": 35975251054,\n        \"expenses\": 32563925235,\n        \"profit_gross\": 3411325819,\n        \"profit_net\": 3067559914,\n        \"employees\": 6701,\n        \"assets_fixed\": 39969730380,\n        \"assets_current\": 18059350583,\n        \"inventory\": 2636417298,\n        \"receivables\": 8696789136,\n        \"cash\": 6726144149,\n        \"equity\": 36669074978,\n        \"liabilities\": 10502278253,\n        \"capital\": 6231166706,\n        \"employees_as_filed\": null,\n        \"caen\": \"0610\",\n        \"template\": \"IR\",\n        \"source\": {\n          \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n          \"url\": \"https://webservicesp.anaf.ro/bilant?an=2025&cui=1590082\",\n          \"date\": \"2026-12-08\"\n        }\n      }\n    ],\n    \"source\": {\n      \"name\": \"Ministerul Finanțelor, situații financiare anuale (data.gov.ro)\",\n      \"url\": \"https://data.gov.ro/organization/mfp\",\n      \"date\": \"2026-12-08\"\n    },\n    \"links\": {\n      \"web\": \"https://carteamare.ro/firma/1590082-omv-petrom-sa/bilant\",\n      \"company\": \"https://carteamare.ro/api/v1/companies/1590082\"\n    }\n  },\n  \"meta\": {\n    \"api_version\": \"1.0.0\",\n    \"generated_at\": \"2026-12-15T15:24:14.210Z\",\n    \"attribution\": \"Date publice prelucrate de CarteaMare (carteamare.ro) din ONRC, Ministerul Finanțelor și ANAF.\",\n    \"docs\": \"https://carteamare.ro/api/docs\",\n    \"count\": 18\n  }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Lists / Liste",
+			"description": "Search and newly registered companies. / Cautare si firme noi.",
+			"item": [
+				{
+					"name": "Search by name, CUI or registry number",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search?q=dedeman&county=&status=&limit=3&page=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "dedeman",
+									"description": "Search text, min 2 characters."
+								},
+								{
+									"key": "county",
+									"value": "",
+									"description": "County name or slug, e.g. cluj, bucuresti. Optional."
+								},
+								{
+									"key": "status",
+									"value": "",
+									"description": "active = only active companies. Optional."
+								},
+								{
+									"key": "limit",
+									"value": "3",
+									"description": "1-100, default 20."
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page, from 1."
+								}
+							]
+						},
+						"description": "Search by name (no diacritics needed), CUI, or trade registry number. Max 300 results. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+					},
+					"response": [
+						{
+							"name": "200 OK: q=dedeman",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/search?q=dedeman&county=&status=&limit=3&page=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"search"
+									],
+									"query": [
+										{
+											"key": "q",
+											"value": "dedeman",
+											"description": "Search text, min 2 characters."
+										},
+										{
+											"key": "county",
+											"value": "",
+											"description": "County name or slug, e.g. cluj, bucuresti. Optional."
+										},
+										{
+											"key": "status",
+											"value": "",
+											"description": "active = only active companies. Optional."
+										},
+										{
+											"key": "limit",
+											"value": "3",
+											"description": "1-100, default 20."
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"description": "Page, from 1."
+										}
+									]
+								},
+								"description": "Search by name (no diacritics needed), CUI, or trade registry number. Max 300 results. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"data\": [\n    {\n      \"cui\": 2816464,\n      \"name\": \"DEDEMAN SRL\",\n      \"county\": \"Bacău\",\n      \"locality\": \"Bacău\",\n      \"status\": {\n        \"code\": \"activa\",\n        \"label\": \"Activă\"\n      },\n      \"caen\": \"4752\",\n      \"revenue\": 13157835535,\n      \"revenue_year\": 2025,\n      \"links\": {\n        \"web\": \"https://carteamare.ro/firma/2816464-dedeman-srl\",\n        \"api\": \"https://carteamare.ro/api/v1/companies/2816464\"\n      }\n    },\n    {\n      \"cui\": 50416832,\n      \"name\": \"DEDEMANOS ALIAS S.R.L.\",\n      \"county\": \"Vrancea\",\n      \"locality\": \"Slobozia Bradului\",\n      \"status\": {\n        \"code\": \"activa\",\n        \"label\": \"Activă\"\n      },\n      \"caen\": \"4683\",\n      \"revenue\": 10933,\n      \"revenue_year\": 2024,\n      \"links\": {\n        \"web\": \"https://carteamare.ro/firma/50416832-dedemanos-alias-s-r-l\",\n        \"api\": \"https://carteamare.ro/api/v1/companies/50416832\"\n      }\n    }\n  ],\n  \"meta\": {\n    \"api_version\": \"1.0.0\",\n    \"generated_at\": \"2026-12-15T15:24:25.550Z\",\n    \"attribution\": \"Date publice prelucrate de CarteaMare (carteamare.ro) din ONRC, Ministerul Finanțelor și ANAF.\",\n    \"docs\": \"https://carteamare.ro/api/docs\",\n    \"query\": \"dedeman\",\n    \"match\": \"name\",\n    \"suggestion\": null,\n    \"total\": 2,\n    \"total_capped\": false,\n    \"page\": 1,\n    \"limit\": 3,\n    \"has_more\": false,\n    \"filters\": {\n      \"county\": null,\n      \"status\": null\n    },\n    \"source\": {\n      \"name\": \"ONRC, date deschise (data.gov.ro)\",\n      \"url\": \"https://data.gov.ro/organization/onrc\",\n      \"date\": \"2026-11-04\"\n    }\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Newly registered companies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/companies/new?days=7&county=&caen=&limit=3&page=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"companies",
+								"new"
+							],
+							"query": [
+								{
+									"key": "days",
+									"value": "7",
+									"description": "Window in days, 1-90, default 30."
+								},
+								{
+									"key": "county",
+									"value": "",
+									"description": "County name or slug. Optional."
+								},
+								{
+									"key": "caen",
+									"value": "",
+									"description": "CAEN code, 2 or 4 digits. Optional."
+								},
+								{
+									"key": "limit",
+									"value": "3",
+									"description": "1-100, default 50."
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page, from 1."
+								}
+							]
+						},
+						"description": "Companies registered in the last N days, newest first. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+					},
+					"response": [
+						{
+							"name": "200 OK: last 7 days",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/companies/new?days=7&county=&caen=&limit=3&page=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"companies",
+										"new"
+									],
+									"query": [
+										{
+											"key": "days",
+											"value": "7",
+											"description": "Window in days, 1-90, default 30."
+										},
+										{
+											"key": "county",
+											"value": "",
+											"description": "County name or slug. Optional."
+										},
+										{
+											"key": "caen",
+											"value": "",
+											"description": "CAEN code, 2 or 4 digits. Optional."
+										},
+										{
+											"key": "limit",
+											"value": "3",
+											"description": "1-100, default 50."
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"description": "Page, from 1."
+										}
+									]
+								},
+								"description": "Companies registered in the last N days, newest first. Works without a key (50 calls per day, 10 per minute per IP). Add your free key in the apiKey variable for 10,000 calls a month. / Merge fara cheie (50 pe zi, 10 pe minut); cu cheie 10,000 pe luna."
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"data\": [\n    {\n      \"cui\": 55795001,\n      \"name\": \"NOVUSHUB S.R.L.\",\n      \"registry_number\": \"J2026060715003\",\n      \"legal_form\": \"SRL\",\n      \"registration_date\": \"2026-11-04\",\n      \"county\": \"București\",\n      \"locality\": \"București\",\n      \"status\": {\n        \"code\": \"activa\",\n        \"label\": \"Activă\"\n      },\n      \"caen\": \"4791\",\n      \"links\": {\n        \"web\": \"https://carteamare.ro/firma/55795001-novushub-s-r-l\",\n        \"api\": \"https://carteamare.ro/api/v1/companies/55795001\"\n      }\n    },\n    {\n      \"cui\": 55794944,\n      \"name\": \"LEEROY CONSTRUCTION S.R.L.\",\n      \"registry_number\": \"J2026060697002\",\n      \"legal_form\": \"SRL\",\n      \"registration_date\": \"2026-11-04\",\n      \"county\": \"București\",\n      \"locality\": \"București\",\n      \"status\": {\n        \"code\": \"activa\",\n        \"label\": \"Activă\"\n      },\n      \"caen\": \"4211\",\n      \"links\": {\n        \"web\": \"https://carteamare.ro/firma/55794944-leeroy-construction-s-r-l\",\n        \"api\": \"https://carteamare.ro/api/v1/companies/55794944\"\n      }\n    },\n    {\n      \"cui\": 55794820,\n      \"name\": \"NIALAND S.R.L.\",\n      \"registry_number\": \"J2026060673006\",\n      \"legal_form\": \"SRL\",\n      \"registration_date\": \"2026-11-04\",\n      \"county\": \"București\",\n      \"locality\": \"București\",\n      \"status\": {\n        \"code\": \"activa\",\n        \"label\": \"Activă\"\n      },\n      \"caen\": \"5611\",\n      \"links\": {\n        \"web\": \"https://carteamare.ro/firma/55794820-nialand-s-r-l\",\n        \"api\": \"https://carteamare.ro/api/v1/companies/55794820\"\n      }\n    }\n  ],\n  \"meta\": {\n    \"api_version\": \"1.0.0\",\n    \"generated_at\": \"2026-12-15T15:24:33.723Z\",\n    \"attribution\": \"Date publice prelucrate de CarteaMare (carteamare.ro) din ONRC, Ministerul Finanțelor și ANAF.\",\n    \"docs\": \"https://carteamare.ro/api/docs\",\n    \"window\": {\n      \"from\": \"2026-10-29\",\n      \"to\": \"2026-11-04\",\n      \"days\": 7\n    },\n    \"filters\": {\n      \"county\": null,\n      \"caen\": null\n    },\n    \"total\": 1293,\n    \"page\": 1,\n    \"limit\": 3,\n    \"has_more\": true,\n    \"source\": {\n      \"name\": \"ONRC, date deschise (data.gov.ro)\",\n      \"url\": \"https://data.gov.ro/organization/onrc\",\n      \"date\": \"2026-11-04\",\n      \"note\": \"Registrul Comerțului publică fișierul o dată pe lună: fereastra se termină la data ultimului fișier.\"\n    }\n  }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Utilities / Utilitare",
+			"description": "CUI check digit validation (no key, does not count against the limit), key request, usage. / Validare CUI, cerere cheie, consum.",
+			"item": [
+				{
+					"name": "Validate a CUI (valid)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/validate/2816464",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"validate",
+								"2816464"
+							],
+							"variable": [
+								{
+									"key": "cui",
+									"value": "2816464",
+									"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+								}
+							]
+						},
+						"description": "Checks the CUI check digit with the official algorithm. No key needed and does not use your limit. Does not check that the company exists.",
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": [
+						{
+							"name": "200 OK: valid CUI",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/validate/2816464",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"validate",
+										"2816464"
+									],
+									"variable": [
+										{
+											"key": "cui",
+											"value": "2816464",
+											"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+										}
+									]
+								},
+								"description": "Checks the CUI check digit with the official algorithm. No key needed and does not use your limit. Does not check that the company exists.",
+								"auth": {
+									"type": "noauth"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"data\": {\n    \"input\": \"2816464\",\n    \"valid\": true,\n    \"cui\": 2816464,\n    \"reason\": null,\n    \"message\": \"CUI valid: cifra de control se potrivește.\",\n    \"check_digit\": 4,\n    \"expected_check_digit\": 4,\n    \"note\": \"Verifică doar forma numărului (algoritmul oficial cu cheia 753217532), nu dacă firma există. Pentru asta folosește /companies/{cui}.\"\n  },\n  \"meta\": {\n    \"api_version\": \"1.0.0\",\n    \"generated_at\": \"2026-12-15T15:23:41.280Z\",\n    \"attribution\": \"Date publice prelucrate de CarteaMare (carteamare.ro) din ONRC, Ministerul Finanțelor și ANAF.\",\n    \"docs\": \"https://carteamare.ro/api/docs\",\n    \"free\": true,\n    \"counted\": false\n  }\n}"
+						},
+						{
+							"name": "200 OK: invalid CUI",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/validate/2816464",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"validate",
+										"2816464"
+									],
+									"variable": [
+										{
+											"key": "cui",
+											"value": "2816464",
+											"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+										}
+									]
+								},
+								"description": "Checks the CUI check digit with the official algorithm. No key needed and does not use your limit. Does not check that the company exists.",
+								"auth": {
+									"type": "noauth"
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"data\": {\n    \"input\": \"2816465\",\n    \"valid\": false,\n    \"cui\": 2816465,\n    \"reason\": \"check_digit\",\n    \"message\": \"Cifra de control nu se potrivește: ultima cifră ar trebui să fie 4.\",\n    \"check_digit\": 4,\n    \"expected_check_digit\": 4,\n    \"note\": \"Verifică doar forma numărului (algoritmul oficial cu cheia 753217532), nu dacă firma există. Pentru asta folosește /companies/{cui}.\"\n  },\n  \"meta\": {\n    \"api_version\": \"1.0.0\",\n    \"generated_at\": \"2026-12-15T15:23:49.365Z\",\n    \"attribution\": \"Date publice prelucrate de CarteaMare (carteamare.ro) din ONRC, Ministerul Finanțelor și ANAF.\",\n    \"docs\": \"https://carteamare.ro/api/docs\",\n    \"free\": true,\n    \"counted\": false\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Request a free API key",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/keys",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"keys"
+							]
+						},
+						"description": "Sends a free key to your email (the key is not in the response). Same email = same account and limit. Max 3 requests per day per email. Replace the email below with your own. / Trimite cheia pe email.",
+						"auth": {
+							"type": "noauth"
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"you@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usage this month",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usage",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usage"
+							]
+						},
+						"description": "Your usage for the current month. Does not use your limit. Needs a free API key in the apiKey collection variable (get one at https://carteamare.ro/api/cheie). / Cere cheia gratuita in variabila apiKey."
+					},
+					"response": [
+						{
+							"name": "401 Unauthorized: no key sent",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/usage",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"usage"
+									]
+								},
+								"description": "Your usage for the current month. Does not use your limit. Needs a free API key in the apiKey collection variable (get one at https://carteamare.ro/api/cheie). / Cere cheia gratuita in variabila apiKey."
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								}
+							],
+							"body": "{\n  \"error\": {\n    \"code\": \"key_required\",\n    \"message\": \"Endpointul cere o cheie API în headerul X-API-Key. Cheia este gratuită.\",\n    \"docs\": \"https://carteamare.ro/api/docs\",\n    \"signup\": \"https://carteamare.ro/api/cheie\"\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "OpenAPI specification",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/openapi.json",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"openapi.json"
+							]
+						},
+						"description": "This API's OpenAPI 3.1 specification (English). Add ?lang=ro for the Romanian version. No key needed. / Specificatia OpenAPI 3.1 a API-ului (engleza); ?lang=ro pentru romana.",
+						"auth": {
+							"type": "noauth"
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Watchlist / Monitorizare",
+			"description": "Free monitoring: up to 1,000 companies per key, read changes via the API. All requests need a key. / Monitorizare gratuita, cere cheie.",
+			"item": [
+				{
+					"name": "List watchlist",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/watchlist",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"watchlist"
+							]
+						},
+						"description": "Companies on your watchlist. Needs a free API key in the apiKey collection variable (get one at https://carteamare.ro/api/cheie). / Cere cheia gratuita in variabila apiKey."
+					},
+					"response": []
+				},
+				{
+					"name": "Add companies to watchlist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/watchlist",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"watchlist"
+							]
+						},
+						"description": "Up to 100 CUIs per request. Only companies in our database. Needs a free API key in the apiKey collection variable (get one at https://carteamare.ro/api/cheie). / Cere cheia gratuita in variabila apiKey.",
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cuis\": [2816464, 1590082]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove company from watchlist",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/watchlist/2816464",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"watchlist",
+								"2816464"
+							],
+							"variable": [
+								{
+									"key": "cui",
+									"value": "2816464",
+									"description": "CUI (fiscal code), with or without the RO prefix. / Codul fiscal, cu sau fara RO."
+								}
+							]
+						},
+						"description": "Removes a company from your watchlist. Needs a free API key in the apiKey collection variable (get one at https://carteamare.ro/api/cheie). / Cere cheia gratuita in variabila apiKey."
+					},
+					"response": []
+				},
+				{
+					"name": "Watchlist changes (events)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/watchlist/events?since=2026-12-01&limit=100",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"watchlist",
+								"events"
+							],
+							"query": [
+								{
+									"key": "since",
+									"value": "2026-12-01",
+									"description": "Only events seen since this date (YYYY-MM-DD)."
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "1-500, default 100."
+								}
+							]
+						},
+						"description": "Changes for watched companies (VAT, e-Factura, ANAF inactive, status, name, address, CAEN, ANAF debts), oldest first. For incremental reads pass after = meta.next_after from the previous call. Needs a free API key in the apiKey collection variable (get one at https://carteamare.ro/api/cheie). / Cere cheia gratuita in variabila apiKey."
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
